@@ -1,0 +1,23 @@
+name: CI
+
+# Same checks as .githooks/pre-push (build, Prettier), so a change merged on
+# GitHub (e.g. a Dependabot PR) is checked too.
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            - name: Build
+              run: npm run build
+            - name: Format check (Prettier)
+              run: npm run format:check
